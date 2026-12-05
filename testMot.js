@@ -1,3 +1,4 @@
+//Correction Ex 1
 function verifierString(mot) {
   const estNonVide = Boolean(mot);
   const longueurMot = mot.length;

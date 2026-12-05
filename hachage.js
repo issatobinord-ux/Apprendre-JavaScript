@@ -1,3 +1,4 @@
+//Correction Ex 2
 function hachage(code) {
   let resultat = 0n; // on utilise des bigint
 
@@ -10,4 +11,3 @@ function hachage(code) {
   return resultat;
 }
 hachage("code");
-verifierString("code");
