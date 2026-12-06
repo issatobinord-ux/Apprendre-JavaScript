@@ -1,4 +1,3 @@
-*.pdf
 logo_MONCTON.jpg
 *.tex
 *.txt
@@ -8,3 +7,4 @@ logo_MONCTON.jpg
 *.log
 *.out
 *.toc
+*.gz
