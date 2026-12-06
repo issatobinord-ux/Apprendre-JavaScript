@@ -7,6 +7,7 @@ bouton.addEventListener("click", () => {
   if (!estUniquementLettres()) {
     messageErreur.classList.remove("hidden"); // affiche le message d'erreur
   } else {
+    localStorage.setItem("nom", champNom.value); // enregistre le nom pour la page du jeu
     window.location.href = "Jeu.html"; // redirige vers la page du jeu si le mot est valide
   }
 });

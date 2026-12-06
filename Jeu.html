@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- Correction HTML Ex 5 -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeu des couleurs</title>
+    <script src="couleur.js" defer></script>
+    <script src="hachage.js" defer></script>
+    <script src="verificationCode.js" defer></script>
+  </head>
+  <body
+    class="flex min-h-screen w-full flex-col items-center justify-center bg-black"
+  >
+    <main
+      class="flex w-[80%] flex-col items-center justify-center gap-10 rounded-3xl py-10 text-center"
+    >
+      <!-- Code de couleur à déchiffrer -->
+      <div class="flex flex-col items-center gap-4">
+        <h1 class="text-4xl font-extrabold text-zinc-100">CODE SECRET</h1>
+        <div class="flex gap-2">
+          <div class="size-10 rounded-lg bg-teal-600"></div>
+          <div class="size-10 rounded-lg bg-zinc-50"></div>
+          <div class="size-10 rounded-lg bg-fuchsia-500"></div>
+          <div class="size-10 rounded-lg bg-sky-500"></div>
+          <div class="size-10 rounded-lg bg-lime-400"></div>
+          <div class="size-10 rounded-lg bg-zinc-50"></div>
+          <div class="size-10 rounded-lg bg-rose-700"></div>
+          <div class="size-10 rounded-lg bg-red-900"></div>
+        </div>
+      </div>
+
+      <!-- Boutons de couleur -->
+      <div class="flex max-w-3xl flex-wrap justify-center gap-3">
+        <button
+          class="couleur size-14 rounded-xl bg-red-500 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-orange-500 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-amber-400 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-yellow-300 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-lime-400 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-green-600 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-emerald-300 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-teal-600 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-cyan-300 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-sky-500 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-blue-700 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-indigo-400 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-violet-500 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-purple-800 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-fuchsia-500 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-pink-300 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-rose-700 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-red-900 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-amber-800 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-green-900 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-blue-900 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-yellow-600 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-zinc-50 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-zinc-500 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-orange-200 transition-all hover:scale-110 active:scale-95"
+        ></button>
+        <button
+          class="couleur size-14 rounded-xl bg-lime-700 transition-all hover:scale-110 active:scale-95"
+        ></button>
+      </div>
+
+      <!-- Saisie du code -->
+      <div class="flex flex-col items-center gap-5">
+        <input
+          type="text"
+          id="code"
+          placeholder="code"
+          class="w-60 rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 text-center tracking-widest outline-none transition-all focus:border-zinc-950 focus:ring-2 focus:ring-zinc-100"
+        />
+        <button
+          id="entrer"
+          class="w-52 rounded-2xl bg-zinc-50 py-4 font-bold text-zinc-950 transition-all hover:scale-110 hover:bg-zinc-600 hover:shadow-lg active:scale-95"
+        >
+          Entrer
+        </button>
+        <p
+          id="messageErreur"
+          class="mt-4 hidden text-center text-lg text-zinc-100"
+        >
+          ❌ ce n'est pas le bon code, réessayez.
+        </p>
+      </div>
+    </main>
+
+    <!-- Page de victoire -->
+    <div id="victoire" class="fixed inset-0 hidden bg-black">
+      <div
+        class="flex h-full w-full flex-col items-center justify-center gap-10 text-center"
+      >
+        <h1 class="text-5xl font-extrabold text-zinc-100">VICTOIRE</h1>
+        <p id="messageVictoire" class="text-2xl font-bold text-zinc-200"></p>
+        <button
+          id="retourAccueil"
+          class="w-52 rounded-2xl bg-zinc-50 py-4 font-bold text-zinc-950 transition-all hover:scale-110 hover:bg-zinc-600 hover:shadow-lg active:scale-95"
+        >
+          Retour Accueil
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
