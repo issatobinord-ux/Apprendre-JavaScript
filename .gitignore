@@ -1,0 +1,10 @@
+*.pdf
+logo_MONCTON.jpg
+*.tex
+*.txt
+*.fls
+*.aux
+*.fdb_latexmk
+*.log
+*.out
+*.toc
